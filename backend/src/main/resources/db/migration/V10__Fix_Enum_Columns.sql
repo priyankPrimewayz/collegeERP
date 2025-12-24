@@ -1,0 +1,42 @@
+-- Fix Enum Column Types
+-- Change VARCHAR status columns to ENUM to match Hibernate entities
+
+-- Enrollments status
+ALTER TABLE enrollments 
+MODIFY COLUMN status ENUM('ENROLLED', 'COMPLETED', 'DROPPED') DEFAULT 'ENROLLED';
+
+-- Submissions status
+ALTER TABLE submissions 
+MODIFY COLUMN status ENUM('SUBMITTED', 'EVALUATED', 'LATE') DEFAULT 'SUBMITTED';
+
+-- User role and status
+ALTER TABLE users 
+MODIFY COLUMN role ENUM('STUDENT', 'TEACHER', 'ADMIN', 'LIBRARIAN', 'HR', 'EXAMINATION_OFFICER') NOT NULL;
+
+ALTER TABLE users 
+MODIFY COLUMN status ENUM('ACTIVE', 'INACTIVE', 'SUSPENDED') DEFAULT 'ACTIVE';
+
+-- Exams status
+ALTER TABLE exams 
+MODIFY COLUMN status ENUM('PLANNED', 'SCHEDULED', 'ONGOING', 'COMPLETED', 'CANCELLED') DEFAULT 'PLANNED';
+
+-- Exam Forms status
+ALTER TABLE exam_forms 
+MODIFY COLUMN status ENUM('PENDING', 'APPROVED', 'REJECTED') DEFAULT 'PENDING';
+
+-- Results status
+ALTER TABLE results 
+MODIFY COLUMN status ENUM('PENDING', 'PUBLISHED', 'UNDER_REVALUATION') DEFAULT 'PENDING';
+
+-- Revaluation Requests status
+ALTER TABLE revaluation_requests 
+MODIFY COLUMN status ENUM('PENDING', 'APPROVED', 'REJECTED', 'COMPLETED') DEFAULT 'PENDING';
+
+-- Leaves status
+ALTER TABLE leaves 
+MODIFY COLUMN status ENUM('PENDING', 'APPROVED', 'REJECTED', 'CANCELLED') DEFAULT 'PENDING';
+
+-- Notifications status
+ALTER TABLE notifications 
+MODIFY COLUMN status ENUM('UNREAD', 'READ') DEFAULT 'UNREAD';
+
